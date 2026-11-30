@@ -386,7 +386,6 @@ let package = Package(
             name: "FirebaseFirestorePlugin",
             dependencies: [
                 .product(name: "Capacitor", package: "capacitor"),
-                .product(name: "Cordova", package: "capacitor"),
                 .product(name: "FirebaseCore", package: "firebase-ios-sdk"),
                 .product(name: "FirebaseFirestore", package: "firebase-ios-sdk")
             ],
