@@ -1,8 +1,8 @@
 ---
 title: Action Sheet Capacitor Plugin API
 description: The Action Sheet API provides access to native Action Sheets, which come up from the bottom of the screen and display actions a user can take.
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/next/action-sheet/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/next/action-sheet/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/action-sheet/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/action-sheet/src/definitions.ts
 sidebar_label: Action Sheet
 ---
 
@@ -21,7 +21,7 @@ npx cap sync
 
 This plugin will use the following project variables (defined in your app's `variables.gradle` file):
 
-- `androidxMaterialVersion`: version of `com.google.android.material:material` (default: `1.13.0`)
+- `androidxMaterialVersion`: version of `com.google.android.material:material` (default: `1.14.0`)
 
 ## PWA Notes
 
