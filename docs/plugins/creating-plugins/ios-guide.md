@@ -378,7 +378,7 @@ Example `Package.swift` dependency to add `FirebaseFirestore` version `11.8.0` o
 let package = Package(
 ...
     dependencies: [
-        .package(url: "https://github.com/ionic-team/capacitor", from: "9.0.0"),
+        .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0"),
         .package(url: "https://github.com/firebase/firebase-ios-sdk.git",  from: "11.8.0")
     ],
     targets: [
