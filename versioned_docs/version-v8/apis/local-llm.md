@@ -18,7 +18,7 @@ Run large language models entirely on-device using Apple Intelligence (Foundatio
 ## Install
 
 ```bash
-npm install @capacitor/local-llm
+npm install @capacitor/local-llm@latest-8
 npx cap sync
 ```
 

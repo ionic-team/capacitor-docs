@@ -15,7 +15,7 @@ Create, find, modify and remove events in the device calendar. Not available on 
 To use npm
 
 ```bash
-npm install @capacitor/calendar
+npm install @capacitor/calendar@latest-8
 ```
 
 To use yarn
@@ -583,6 +583,8 @@ How often a recurring event repeats.
 
 Make all properties in T optional
 
-<code>{ [P in keyof T]?: T[P]; }</code>
+<code>{
+ [P in keyof T]?: T[P];
+ }</code>
 
 </docgen-api>

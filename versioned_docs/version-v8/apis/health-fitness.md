@@ -15,7 +15,7 @@ Access Android Health Connect and Apple HealthKit data for health and fitness ap
 To use npm
 
 ```bash
-npm install @capacitor/health-fitness
+npm install @capacitor/health-fitness@latest-8
 ```
 
 To use yarn

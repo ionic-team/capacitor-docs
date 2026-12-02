@@ -15,7 +15,7 @@ Access, search, pick, create, update and remove device contacts. Not available o
 To use npm
 
 ```bash
-npm install @capacitor/contacts
+npm install @capacitor/contacts@latest-8
 ```
 
 To use yarn
