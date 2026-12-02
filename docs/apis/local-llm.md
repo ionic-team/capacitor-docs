@@ -1,8 +1,8 @@
 ---
 title: Local LLM Capacitor Plugin API
 description: A Capacitor plugin for running on-device LLMs, with support for text generation, image generation, and session management on iOS and Android.
-custom_edit_url: https://github.com/ionic-team/capacitor-local-llm/blob/next/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-local-llm/blob/next/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-local-llm/blob/main/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-local-llm/blob/main/src/definitions.ts
 sidebar_label: Local LLM 🧪
 ---
 
@@ -69,7 +69,7 @@ if (status === 'downloadable') {
 
 ### iOS
 
-- **Text LLM requires iOS 26 and Apple Intelligence.** On iOS 18 and below, `systemAvailability()` returns `'unavailable'` for the text LLM and `prompt()` / `warmup()` will reject. Only select iPhones (iPhone 15 Pro or later) and iPads are compatible with Apple Inteligence. [More information here](https://www.apple.com/apple-intelligence/).
+- **Text LLM requires iOS 26 and Apple Intelligence.** On iOS 18 and below, `systemAvailability()` returns `'unavailable'` for the text LLM and `prompt()` / `warmup()` will reject. Only select iPhones (iPhone 15 Pro or later) and iPads are compatible with Apple Intelligence. [More information here](https://www.apple.com/apple-intelligence/).
 - **`download()` is not available on iOS.** The model is managed by the OS; use `systemAvailability()` to check readiness.
 - **Context limit is 4096 tokens.** This applies to the combined length of system instructions, conversation history, and the current prompt.
 

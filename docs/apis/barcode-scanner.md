@@ -1,8 +1,8 @@
 ---
 title: Barcode Scanner Capacitor Plugin API
 description: Capacitor plugin using Outsystems Barcode libs
-custom_edit_url: https://github.com/ionic-team/capacitor-barcode-scanner/blob/next/plugin/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-barcode-scanner/blob/next/plugin/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-barcode-scanner/blob/main/plugin/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-barcode-scanner/blob/main/plugin/src/definitions.ts
 sidebar_label: Barcode Scanner
 ---
 
@@ -17,15 +17,9 @@ npm install @capacitor/barcode-scanner
 npx cap sync
 ```
 
+Note: version 4.x requires Capacitor 9 (`@capacitor/core` >= 9.0.0). For Capacitor 8 projects, use version 3.1.5 or earlier 3.x releases.
+
 #### Android
-
-The barcode scanner plugin requires a minimum Android SDK target of 26. This is higher than the default that comes with your Capacitor application. You can update this value in your `android/variables.gradle` file.
-
-```gradle
-ext {
-    minSdkVersion = 26
-}
-```
 
 Note: Android with `ZXING` scanning library supports all formats, while `MLKIT` supports all except `MAXICODE`, `RSS_14`, `RSS_EXPANDED` and `UPC_EAN_EXTENSION` - using one of these in `hint` will default to scanning any format.
 

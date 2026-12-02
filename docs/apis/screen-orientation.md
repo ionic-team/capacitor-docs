@@ -1,8 +1,8 @@
 ---
 title: Screen Orientation Capacitor Plugin API
 description: The Screen Orientation API provides methods to lock and unlock the screen orientation.
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/next/screen-orientation/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/next/screen-orientation/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/screen-orientation/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/screen-orientation/src/definitions.ts
 sidebar_label: Screen Orientation
 ---
 
@@ -24,9 +24,24 @@ For also lock presented View Controllers, this code can be added to the app's `A
 
 ```swift
 func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
-  return UIInterfaceOrientationMask(rawValue: (self.window!.rootViewController as! CAPBridgeViewController).supportedInterfaceOrientations.rawValue)
+  guard let bridgeViewController = window?.rootViewController as? CAPBridgeViewController else {
+    return .all
+  }
+  return bridgeViewController.supportedInterfaceOrientations
 }
 ```
+
+> **Warning**
+>
+> If your app already has an earlier version of this snippet, update it. Capacitor 8.5 and later adopt the UIScene lifecycle, in which the window is owned by `SceneDelegate`, so `self.window` on the `AppDelegate` is always `nil` and the previous snippet crashes on launch. Read the root view controller from the `window` passed into the method instead:
+>
+> ```diff
+> - return UIInterfaceOrientationMask(rawValue: (self.window!.rootViewController as! CAPBridgeViewController).supportedInterfaceOrientations.rawValue)
+> + guard let bridgeViewController = window?.rootViewController as? CAPBridgeViewController else {
+> +   return .all
+> + }
+> + return bridgeViewController.supportedInterfaceOrientations
+> ```
 
 ### iPad Orientation Lock
 
