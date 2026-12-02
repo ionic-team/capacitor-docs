@@ -779,15 +779,12 @@ export interface PluginsConfig {
   /**
    * Plugin configuration by class name.
    *
-   * Every plugin accepts `disabled` (see `PluginConfig`), for example
-   * `{ plugins: { MyPlugin: { disabled: true } } }`.
-   *
    * @since 1.0.0
    */
   [key: string]:
-    | (PluginConfig & {
+    | {
         [key: string]: any;
-      })
+      }
     | undefined;
 
   /**
@@ -795,7 +792,7 @@ export interface PluginsConfig {
    *
    * @since 4.3.0
    */
-  CapacitorCookies?: PluginConfig & {
+  CapacitorCookies?: {
     /**
      * Enable CapacitorCookies to override the global `document.cookie` on native.
      *
@@ -805,6 +802,15 @@ export interface PluginsConfig {
      * @default false
      */
     enabled?: boolean;
+
+    /**
+     * Prevent the plugin from loading on iOS and Android, so its methods fail
+     * as unimplemented. Takes precedence over `enabled`.
+     *
+     * @since 9.1.0
+     * @default false
+     */
+    disabled?: boolean;
   };
 
   /**
@@ -812,7 +818,7 @@ export interface PluginsConfig {
    *
    * @since 4.3.0
    */
-  CapacitorHttp?: PluginConfig & {
+  CapacitorHttp?: {
     /**
      * Enable CapacitorHttp to override the global `fetch` and `XMLHttpRequest` on native.
      *
@@ -822,6 +828,15 @@ export interface PluginsConfig {
      * @default false
      */
     enabled?: boolean;
+
+    /**
+     * Prevent the plugin from loading on iOS and Android, so its methods fail
+     * as unimplemented. Takes precedence over `enabled`.
+     *
+     * @since 9.1.0
+     * @default false
+     */
+    disabled?: boolean;
   };
 
   /**
@@ -829,7 +844,7 @@ export interface PluginsConfig {
    *
    * @since 8.0.0
    */
-  SystemBars?: PluginConfig & {
+  SystemBars?: {
     /**
      * Specifies how to handle problematic insets on Android.
      *
@@ -887,32 +902,16 @@ export interface PluginsConfig {
      *
      */
     animation?: 'FADE' | 'NONE';
-  };
-}
 
-export interface PluginConfig {
-  /**
-   * Prevent the plugin's native implementation from being registered and
-   * loaded on iOS and Android.
-   *
-   * A disabled plugin is not available to the app:
-   * `Capacitor.isPluginAvailable()` returns `false` and calls to its methods
-   * fail as unimplemented.
-   *
-   * This is different from the `enabled` option of `CapacitorHttp` and
-   * `CapacitorCookies`, which only controls the patching of `fetch`,
-   * `XMLHttpRequest` and `document.cookie`. `disabled: true` takes precedence
-   * over `enabled: true`.
-   *
-   * Plugins that declare their own configuration type don't list `disabled`,
-   * so TypeScript rejects it in `capacitor.config.ts`. Set it in
-   * `capacitor.config.json` instead, or cast the plugin's configuration, for
-   * example `SplashScreen: { disabled: true } as any`.
-   *
-   * @since 9.1.0
-   * @default false
-   */
-  disabled?: boolean;
+    /**
+     * Prevent the plugin from loading on iOS and Android, so its methods fail
+     * as unimplemented and the other options above are ignored.
+     *
+     * @since 9.1.0
+     * @default false
+     */
+    disabled?: boolean;
+  };
 }
 
 export interface PackageOptions {
