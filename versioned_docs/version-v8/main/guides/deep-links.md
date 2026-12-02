@@ -23,7 +23,7 @@ Benefits:
 
 ## Demo Video
 
-Here's what it looks like in practice. In this example, the user has the native app installed. They tap on app links from an email and are brought directly into the app itself. First, the root link is tapped (https://beerswift.app), which directs the user to the main app page. Next, a deep link is tapped (https://beerswift.app/tabs/tab3) bringing the user to the Tab3 page.
+In this demo, the user opens the installed BeerSwift app from links in an email. The root URL (`https://beerswift.app`) opens the main page, and the deep link (`https://beerswift.app/tabs/tab3`) opens the third tab. The demo site is no longer hosted.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/vadlZ-d8wAI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
@@ -32,7 +32,7 @@ Here's what it looks like in practice. In this example, the user has the native 
 - A pre-configured [Capacitor app](/main/getting-started/installation.md).
 - For iOS, enrollment in the Apple Developer Program.
 
-For illustrative purposes, https://beerswift.app will be used as the web app link.
+Replace the sample hostname `beerswift.app` with your own HTTPS hostname in the URLs and platform configuration below. The routing examples assume a `.app` domain, so adapt the path extraction for your hostname as needed.
 
 ## Deep Link Routing using the Capacitor App API
 
@@ -184,7 +184,7 @@ App.addListener('appUrlOpen', function (event: URLOpenListenerEvent) {
 
 ## Creating Site Association Files
 
-In order for Apple and Google to permit deep links to open your app, a two-way association between your website and app must be created. One file for each must be created and placed within a `.well-known` folder on your website, like so: https://beerswift.app/.well-known/.
+In order for Apple and Google to permit deep links to open your app, a two-way association between your website and app must be created. One file for each must be created and placed within a `.well-known` folder on your website, like so: `https://beerswift.app/.well-known/`.
 
 Continue on for iOS and Android configuration details.
 
@@ -220,7 +220,7 @@ An example of the `apple-app-site-association` file is below. Be sure to replace
 }
 ```
 
-Next, upload the file to your web site (hosted on HTTPS), then validate that it's configured correctly using Apple's tool [here](https://search.developer.apple.com/appsearch-validation-tool/). The URL should follow this format: https://beerswift.app/.well-known/apple-app-site-association
+Next, upload the file to your web site (hosted on HTTPS), then validate that it's configured correctly using Apple's tool [here](https://search.developer.apple.com/appsearch-validation-tool/). The URL should follow this format: `https://beerswift.app/.well-known/apple-app-site-association`
 
 ### Add Associated Domain
 
