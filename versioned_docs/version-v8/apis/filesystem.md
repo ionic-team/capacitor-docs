@@ -1,8 +1,8 @@
 ---
 title: Filesystem Capacitor Plugin API
 description: The Filesystem API provides a NodeJS-like API for working with files on the device.
-custom_edit_url: https://github.com/ionic-team/capacitor-filesystem/blob/main/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-filesystem/blob/main/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-filesystem/blob/8.x/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-filesystem/blob/8.x/src/definitions.ts
 sidebar_label: Filesystem
 ---
 
