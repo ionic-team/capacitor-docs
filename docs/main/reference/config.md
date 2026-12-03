@@ -805,7 +805,12 @@ export interface PluginsConfig {
 
     /**
      * Prevent the plugin from loading on iOS and Android, so its methods fail
-     * as unimplemented. Takes precedence over `enabled`.
+     * as unimplemented. Takes precedence over `enabled`. The plugin's native
+     * code stays in the app binary.
+     *
+     * On Android, this also stops sharing cookies between the web view and
+     * native requests made with `HttpURLConnection`, such as `CapacitorHttp`
+     * or plugins that download files.
      *
      * @since 9.1.0
      * @default false
@@ -831,7 +836,8 @@ export interface PluginsConfig {
 
     /**
      * Prevent the plugin from loading on iOS and Android, so its methods fail
-     * as unimplemented. Takes precedence over `enabled`.
+     * as unimplemented. Takes precedence over `enabled`. The plugin's native
+     * code stays in the app binary.
      *
      * @since 9.1.0
      * @default false
@@ -905,7 +911,11 @@ export interface PluginsConfig {
 
     /**
      * Prevent the plugin from loading on iOS and Android, so its methods fail
-     * as unimplemented and the other options above are ignored.
+     * as unimplemented and the other options above are ignored. The plugin's
+     * native code stays in the app binary.
+     *
+     * On Android, this also turns off safe area insets handling, as with
+     * `insetsHandling: 'disable'`.
      *
      * @since 9.1.0
      * @default false
