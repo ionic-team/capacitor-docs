@@ -1,8 +1,8 @@
 ---
 title: Dialog Capacitor Plugin API
 description: The Dialog API provides methods for triggering native dialog windows for alerts, confirmations, and input prompts
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/dialog/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/dialog/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/8.x/dialog/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/8.x/dialog/src/definitions.ts
 sidebar_label: Dialog
 ---
 
@@ -13,7 +13,7 @@ The Dialog API provides methods for triggering native dialog windows for alerts,
 ## Install
 
 ```bash
-npm install @capacitor/dialog
+npm install @capacitor/dialog@latest-8
 npx cap sync
 ```
 

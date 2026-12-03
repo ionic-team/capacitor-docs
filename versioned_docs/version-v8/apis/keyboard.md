@@ -1,8 +1,8 @@
 ---
 title: Keyboard Capacitor Plugin API
 description: The Keyboard API provides keyboard display and visibility control, along with event tracking when the keyboard shows and hides.
-custom_edit_url: https://github.com/ionic-team/capacitor-keyboard/blob/main/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-keyboard/blob/main/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-keyboard/blob/8.x/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-keyboard/blob/8.x/src/definitions.ts
 sidebar_label: Keyboard
 ---
 
@@ -13,7 +13,7 @@ The Keyboard API provides keyboard display and visibility control, along with ev
 ## Install
 
 ```bash
-npm install @capacitor/keyboard
+npm install @capacitor/keyboard@latest-8
 npx cap sync
 ```
 

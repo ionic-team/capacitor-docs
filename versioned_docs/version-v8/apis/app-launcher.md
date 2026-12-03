@@ -1,8 +1,8 @@
 ---
 title: App Launcher Capacitor Plugin API
 description: The AppLauncher API allows to open other apps
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/app-launcher/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/app-launcher/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/8.x/app-launcher/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/8.x/app-launcher/src/definitions.ts
 sidebar_label: App Launcher
 ---
 
@@ -32,7 +32,7 @@ Example:
 ## Install
 
 ```bash
-npm install @capacitor/app-launcher
+npm install @capacitor/app-launcher@latest-8
 npx cap sync
 ```
 

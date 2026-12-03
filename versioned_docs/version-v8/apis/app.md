@@ -1,8 +1,8 @@
 ---
 title: App Capacitor Plugin API
 description: The App API handles high level App state and events.For example, this API emits events when the app enters and leaves the foreground, handles deeplinks, opens other apps, and manages persisted plugin state.
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/app/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/app/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/8.x/app/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/8.x/app/src/definitions.ts
 sidebar_label: App
 ---
 
@@ -13,7 +13,7 @@ The App API handles high level App state and events. For example, this API emits
 ## Install
 
 ```bash
-npm install @capacitor/app
+npm install @capacitor/app@latest-8
 npx cap sync
 ```
 

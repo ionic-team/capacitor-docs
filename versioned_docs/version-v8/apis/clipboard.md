@@ -1,8 +1,8 @@
 ---
 title: Clipboard Capacitor Plugin API
 description: The Clipboard API enables copy and pasting to/from the system clipboard.
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/clipboard/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/clipboard/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/8.x/clipboard/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/8.x/clipboard/src/definitions.ts
 sidebar_label: Clipboard
 ---
 
@@ -13,7 +13,7 @@ The Clipboard API enables copy and pasting to/from the system clipboard.
 ## Install
 
 ```bash
-npm install @capacitor/clipboard
+npm install @capacitor/clipboard@latest-8
 npx cap sync
 ```
 

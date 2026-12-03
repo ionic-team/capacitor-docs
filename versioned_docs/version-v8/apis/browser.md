@@ -1,8 +1,8 @@
 ---
 title: Browser Capacitor Plugin API
 description: The Browser API provides the ability to open an in-app browser and subscribe to browser events.
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/browser/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/browser/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/8.x/browser/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/8.x/browser/src/definitions.ts
 sidebar_label: Browser
 ---
 
@@ -15,7 +15,7 @@ On iOS, this uses `SFSafariViewController`.
 ## Install
 
 ```bash
-npm install @capacitor/browser
+npm install @capacitor/browser@latest-8
 npx cap sync
 ```
 

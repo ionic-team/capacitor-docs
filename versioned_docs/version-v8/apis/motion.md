@@ -1,8 +1,8 @@
 ---
 title: Motion Capacitor Plugin API
 description: The Motion API tracks accelerometer and device orientation (compass heading, etc.)
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/motion/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/motion/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/8.x/motion/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/8.x/motion/src/definitions.ts
 sidebar_label: Motion
 ---
 
@@ -13,7 +13,7 @@ The Motion API tracks accelerometer and device orientation (compass heading, etc
 ## Install
 
 ```bash
-npm install @capacitor/motion
+npm install @capacitor/motion@latest-8
 npx cap sync
 ```
 

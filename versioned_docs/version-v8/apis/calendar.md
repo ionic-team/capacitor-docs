@@ -1,8 +1,8 @@
 ---
 title: Calendar Capacitor Plugin API
 description: Create, find, modify and remove events in the device calendar.
-custom_edit_url: https://github.com/ionic-team/capacitor-calendar/blob/main/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-calendar/blob/main/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-calendar/blob/1.x/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-calendar/blob/1.x/src/definitions.ts
 sidebar_label: Calendar
 ---
 
@@ -15,7 +15,7 @@ Create, find, modify and remove events in the device calendar. Not available on 
 To use npm
 
 ```bash
-npm install @capacitor/calendar
+npm install @capacitor/calendar@latest-8
 ```
 
 To use yarn
@@ -583,6 +583,8 @@ How often a recurring event repeats.
 
 Make all properties in T optional
 
-<code>{ [P in keyof T]?: T[P]; }</code>
+<code>{
+ [P in keyof T]?: T[P];
+ }</code>
 
 </docgen-api>

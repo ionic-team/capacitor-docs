@@ -1,8 +1,8 @@
 ---
 title: Splash Screen Capacitor Plugin API
 description: The Splash Screen API provides methods for showing or hiding a Splash image.
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/splash-screen/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/splash-screen/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/8.x/splash-screen/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/8.x/splash-screen/src/definitions.ts
 sidebar_label: Splash Screen
 ---
 
@@ -13,7 +13,7 @@ The Splash Screen API provides methods for showing or hiding a Splash image.
 ## Install
 
 ```bash
-npm install @capacitor/splash-screen
+npm install @capacitor/splash-screen@latest-8
 npx cap sync
 ```
 

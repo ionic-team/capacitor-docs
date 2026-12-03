@@ -1,8 +1,8 @@
 ---
 title: Preferences Capacitor Plugin API
 description: The Preferences API provides a simple key/value persistent store for lightweight data.
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/preferences/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/preferences/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/8.x/preferences/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/8.x/preferences/src/definitions.ts
 sidebar_label: Preferences
 ---
 
@@ -27,7 +27,7 @@ we recommend taking a look at a SQLite-based solution. One such solution is [Ion
 ## Install
 
 ```bash
-npm install @capacitor/preferences
+npm install @capacitor/preferences@latest-8
 npx cap sync
 ```
 

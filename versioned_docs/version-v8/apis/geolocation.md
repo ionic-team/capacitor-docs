@@ -1,8 +1,8 @@
 ---
 title: Geolocation Capacitor Plugin API
 description: The Geolocation API provides simple methods for getting and tracking the current position of the device using GPS, along with altitude, heading, and speed information if available.
-custom_edit_url: https://github.com/ionic-team/capacitor-geolocation/blob/main/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-geolocation/blob/main/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-geolocation/blob/8.x/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-geolocation/blob/8.x/src/definitions.ts
 sidebar_label: Geolocation
 ---
 
@@ -13,7 +13,7 @@ The Geolocation API provides simple methods for getting and tracking the current
 ## Install
 
 ```bash
-npm install @capacitor/geolocation
+npm install @capacitor/geolocation@latest-8
 npx cap sync
 ```
 
