@@ -425,14 +425,9 @@ import Capacitor
 import FirebaseCore
 import FirebaseMessaging
 
-@UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
-
-  var window: UIWindow?
-
+class AppDelegate: NSObject, UIApplicationDelegate {
 
   func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    // Override point for customization after application launch.
     FirebaseApp.configure()
     return true
   }
@@ -451,7 +446,42 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
   func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
     NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
   }
+
+  func application(
+    _ application: UIApplication,
+    configurationForConnecting connectingSceneSession: UISceneSession,
+    options: UIScene.ConnectionOptions
+  ) -> UISceneConfiguration {
+    let configuration = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
+    configuration.delegateClass = SceneDelegate.self
+    return configuration
+  }
+
+  func application(
+    _ application: UIApplication,
+    supportedInterfaceOrientationsFor window: UIWindow?
+  ) -> UIInterfaceOrientationMask {
+    ApplicationDelegateProxy.shared.application(application, supportedInterfaceOrientationsFor: window)
+  }
+}
 ```
+
+:::note
+This example uses the Capacitor 9 project template, where `App.swift` holds the `@main` entry point and attaches `AppDelegate` with `@UIApplicationDelegateAdaptor`. If your project is on Capacitor 8 or earlier, keep the `@UIApplicationMain` attribute, the `UIResponder` superclass, and the `window` property that your existing `AppDelegate.swift` already has, and add only the Firebase lines.
+:::
+
+### Disable Firebase Method Swizzling (Capacitor 9)
+
+In Capacitor 9, the app starts from a SwiftUI `App` struct and attaches `AppDelegate` with `@UIApplicationDelegateAdaptor`. [Firebase requires method swizzling to be disabled](https://firebase.google.com/docs/ios/learn-more#swizzling) for these apps. With swizzling enabled (the default), `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` is never called on your `AppDelegate`. As a result, `register()` resolves, but the `registration` event never fires and the app never receives an FCM token.
+
+To fix this, add the following to your `ios/App/App/Info.plist` file:
+
+```xml
+<key>FirebaseAppDelegateProxyEnabled</key>
+<false/>
+```
+
+The code in the previous section already passes the APNs token to Firebase by setting `Messaging.messaging().apnsToken`, so nothing else is needed after you disable swizzling.
 
 ### Upload the APNS Certificate or Key to Firebase
 
