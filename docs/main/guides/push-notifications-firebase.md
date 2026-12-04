@@ -398,7 +398,7 @@ import FirebaseMessaging
 FirebaseApp.configure()
 ```
 
-Then you need to add the following two methods to correctly handle the push registration events:
+Then add the following two methods to handle the push registration events. In Capacitor 9 projects, you also need to [disable Firebase method swizzling](#disable-firebase-method-swizzling-capacitor-9) after you finish this step:
 
 ```swift
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
@@ -425,14 +425,9 @@ import Capacitor
 import FirebaseCore
 import FirebaseMessaging
 
-@UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
-
-  var window: UIWindow?
-
+class AppDelegate: NSObject, UIApplicationDelegate {
 
   func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    // Override point for customization after application launch.
     FirebaseApp.configure()
     return true
   }
@@ -451,7 +446,46 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
   func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
     NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
   }
+
+  func application(
+    _ application: UIApplication,
+    configurationForConnecting connectingSceneSession: UISceneSession,
+    options: UIScene.ConnectionOptions
+  ) -> UISceneConfiguration {
+    let configuration = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
+    configuration.delegateClass = SceneDelegate.self
+    return configuration
+  }
+
+  func application(
+    _ application: UIApplication,
+    supportedInterfaceOrientationsFor window: UIWindow?
+  ) -> UIInterfaceOrientationMask {
+    ApplicationDelegateProxy.shared.application(application, supportedInterfaceOrientationsFor: window)
+  }
+}
 ```
+
+The `configurationForConnecting` and `supportedInterfaceOrientationsFor` methods come from the Capacitor 9 template. They aren't part of the Firebase setup, so leave them as they are in your project.
+
+:::note
+This example uses the Capacitor 9 project template, where `App.swift` holds the `@main` entry point and attaches `AppDelegate` with `@UIApplicationDelegateAdaptor`. If your project is on Capacitor 8 or earlier, keep your existing `AppDelegate` declaration (`@UIApplicationMain`, `UIResponder`, and the `window` property). Add only `import FirebaseCore`, `import FirebaseMessaging`, the `FirebaseApp.configure()` call, and the two push registration methods.
+:::
+
+### Disable Firebase method swizzling (Capacitor 9)
+
+Skip this step if your project is on Capacitor 8 or earlier.
+
+In Capacitor 9, the app starts from a SwiftUI `App` struct and attaches `AppDelegate` with `@UIApplicationDelegateAdaptor`. Firebase requires you to [disable method swizzling](https://firebase.google.com/docs/ios/learn-more#app-delegate-swizzling) for these apps. With swizzling enabled (the default), Firebase's proxy can stop `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` from reaching your `AppDelegate`. No error appears: `register()` resolves, but the `registration` event never fires and the app never receives an FCM token.
+
+Add the following key inside the top-level `<dict>` of `ios/App/App/Info.plist`:
+
+```xml
+<key>FirebaseAppDelegateProxyEnabled</key>
+<false/>
+```
+
+The `AppDelegate` code in the previous section already passes the APNs token to Firebase by setting `Messaging.messaging().apnsToken`, so you don't need any additional code.
 
 ### Upload the APNS Certificate or Key to Firebase
 
