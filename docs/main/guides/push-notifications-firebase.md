@@ -398,7 +398,7 @@ import FirebaseMessaging
 FirebaseApp.configure()
 ```
 
-Then you need to add the following two methods to correctly handle the push registration events:
+Then add the following two methods to handle the push registration events. In Capacitor 9 projects, you also need to [disable Firebase method swizzling](#disable-firebase-method-swizzling-capacitor-9) after you finish this step:
 
 ```swift
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
@@ -466,22 +466,26 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 }
 ```
 
+The `configurationForConnecting` and `supportedInterfaceOrientationsFor` methods come from the Capacitor 9 template. They aren't part of the Firebase setup, so leave them as they are in your project.
+
 :::note
-This example uses the Capacitor 9 project template, where `App.swift` holds the `@main` entry point and attaches `AppDelegate` with `@UIApplicationDelegateAdaptor`. If your project is on Capacitor 8 or earlier, keep the `@UIApplicationMain` attribute, the `UIResponder` superclass, and the `window` property that your existing `AppDelegate.swift` already has, and add only the Firebase lines.
+This example uses the Capacitor 9 project template, where `App.swift` holds the `@main` entry point and attaches `AppDelegate` with `@UIApplicationDelegateAdaptor`. If your project is on Capacitor 8 or earlier, keep your existing `AppDelegate` declaration (`@UIApplicationMain`, `UIResponder`, and the `window` property). Add only `import FirebaseCore`, `import FirebaseMessaging`, the `FirebaseApp.configure()` call, and the two push registration methods.
 :::
 
-### Disable Firebase Method Swizzling (Capacitor 9)
+### Disable Firebase method swizzling (Capacitor 9)
 
-In Capacitor 9, the app starts from a SwiftUI `App` struct and attaches `AppDelegate` with `@UIApplicationDelegateAdaptor`. [Firebase requires method swizzling to be disabled](https://firebase.google.com/docs/ios/learn-more#swizzling) for these apps. With swizzling enabled (the default), `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` is never called on your `AppDelegate`. As a result, `register()` resolves, but the `registration` event never fires and the app never receives an FCM token.
+Skip this step if your project is on Capacitor 8 or earlier.
 
-To fix this, add the following to your `ios/App/App/Info.plist` file:
+In Capacitor 9, the app starts from a SwiftUI `App` struct and attaches `AppDelegate` with `@UIApplicationDelegateAdaptor`. Firebase requires you to [disable method swizzling](https://firebase.google.com/docs/ios/learn-more#app-delegate-swizzling) for these apps. With swizzling enabled (the default), Firebase's proxy can stop `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` from reaching your `AppDelegate`. No error appears: `register()` resolves, but the `registration` event never fires and the app never receives an FCM token.
+
+Add the following key inside the top-level `<dict>` of `ios/App/App/Info.plist`:
 
 ```xml
 <key>FirebaseAppDelegateProxyEnabled</key>
 <false/>
 ```
 
-The code in the previous section already passes the APNs token to Firebase by setting `Messaging.messaging().apnsToken`, so nothing else is needed after you disable swizzling.
+The `AppDelegate` code in the previous section already passes the APNs token to Firebase by setting `Messaging.messaging().apnsToken`, so you don't need any additional code.
 
 ### Upload the APNS Certificate or Key to Firebase
 
