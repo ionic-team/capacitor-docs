@@ -39,7 +39,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "remark-html": "^13.0.1",
-    "remark-parse": "^8.0.3",
+    "remark-parse": "^11.0.0",
     "semver": "^7.3.5"
   },
   "devDependencies": {
