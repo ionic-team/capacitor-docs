@@ -13,7 +13,7 @@ The Keyboard API provides keyboard display and visibility control, along with ev
 ## Install
 
 ```bash
-npm install @capacitor/keyboard
+npm install @capacitor/keyboard@latest-7
 npx cap sync
 ```
 
@@ -41,7 +41,7 @@ Keyboard.addListener('keyboardDidHide', () => {
 
 ## Configuration
 
-On iOS, the keyboard can be configured with the following options:
+The keyboard can be configured with the following options:
 
 | Prop                     | Type                                                      | Description                                                                                                                                                                                                                                                                                                       | Default             | Since |
 | ------------------------ | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ----- |

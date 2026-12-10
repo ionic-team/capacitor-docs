@@ -14,7 +14,7 @@ The Capacitor configuration file is used to set high-level options for Capacitor
 This is an example `capacitor.config.ts` file:
 
 ```typescript
-import { CapacitorConfig } from '@capacitor/cli';
+import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.company.appname',
@@ -26,6 +26,10 @@ export default config;
 ```
 
 If you are not using TypeScript in your project, you can use a `capacitor.config.json` file in the same way.
+
+## ES modules
+
+`capacitor.config.ts` and `capacitor.config.js` can use `import.meta` and top-level `await`. A `capacitor.config.ts` that uses them must import `CapacitorConfig` with `import type`, as in the example above. If your `package.json` sets `"type": "module"`, a `capacitor.config.js` must use `export default` instead of `module.exports`.
 
 ## Schema
 
@@ -118,6 +122,15 @@ export interface CapacitorConfig {
    * @default true
    */
   initialFocus?: boolean;
+
+  /**
+   * If set, will include Cordova support libraries regardless
+   * of whether or not they are needed by plugins.
+   *
+   * @since 9.0.0
+   * @default false
+   */
+  forceCordovaInclusion?: boolean;
 
   android?: {
     /**
@@ -331,17 +344,6 @@ export interface CapacitorConfig {
      * @default true
      */
     resolveServiceWorkerRequests?: boolean;
-
-    /**
-     * If set to "force", margins will be adjusted for edge to edge regardless of any other settings.
-     * If set to "auto", or is missing, will check for Android 15 and the setting of [windowOptOutEdgeToEdgeEnforcement](https://developer.android.com/reference/android/R.attr#windowOptOutEdgeToEdgeEnforcement) and will adjust margins if on Android 15 and windowOptOutEdgeToEdgeEnforcement is false/missing.
-     * If set to "disable", will not adjust margins at all.
-     * In Capacitor 8, this default will be changed to 'auto'
-     *
-     * @since 7.1.0
-     * @default disable
-     */
-    adjustMarginsForEdgeToEdge?: 'auto' | 'force' | 'disable';
   };
 
   ios?: {
@@ -528,29 +530,90 @@ export interface CapacitorConfig {
       /**
        * The signing style to use when building the app for distribution.
        *
-       * @since 7.0.0
+       * @since 7.1.0
        * @default 'automatic'
        */
       signingStyle?: 'automatic' | 'manual';
       /**
        * The method used by xcodebuild to export the archive
        *
-       * @since 7.0.0
+       * @since 7.1.0
        * @default 'app-store-connect'
        */
       exportMethod?: string;
       /**
        * A certificate name, SHA-1 hash, or automatic selector to use for signing for iOS builds.
        *
-       * @since 7.0.0
+       * @since 7.1.0
        */
       signingCertificate?: string;
       /**
        * A provisioning profile name or UUID for iOS builds.
        *
-       * @since 7.0.0
+       * @since 7.1.0
        */
       provisioningProfile?: string;
+    };
+  };
+
+  experimental?: {
+    /**
+     * Experimental iOS-specific configuration.
+     *
+     * These options may change or be removed in future versions.
+     *
+     * @since 8.2.0
+     */
+    ios?: {
+      /**
+       * Swift Package Manager (SPM) specific configuration.
+       *
+       * @since 8.2.0
+       */
+      spm?: {
+        /**
+         * Swift tools version to use in Package.swift header.
+         *
+         * Defines the minimum version of the Swift compiler version required to build your app.
+         * For more information check the [swift documentation](https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/settingswifttoolsversion/)
+         *
+         * Warning: Capacitor does not officially support Swift 6 yet.
+         * Setting this property to 6.0 or higher may cause issues.
+         * If you need to set this property to 6.0 or higher, make sure to throughrouly test your iOS app.
+         *
+         * This setting may graduate to `ios.spm.swiftToolsVersion` in a future major release.
+         *
+         * @since 8.3.0
+         * @default '5.9'
+         * @example '6.1'
+         */
+        swiftToolsVersion?: string;
+
+        /**
+         * Define package traits for SPM plugin dependencies.
+         *
+         * This requires explicitly setting experimental.ios.spm.swiftToolsVersion
+         * to '6.1' or higher.
+         *
+         * The key is the plugin ID (e.g. `@capacitor-firebase/analytics`)
+         * and the value is an array of trait names.
+         *
+         * Packages can have default traits. If you use this property, and
+         * want to preserve the defaults, include ".defaults" in the array.
+         *
+         * This setting may graduate to `ios.spm.packageTraits` in a future major release.
+         *
+         * @since 8.3.0
+         */
+        packageTraits?: { [pluginId: string]: string[] };
+        /**
+         * Define options to apply to the package.
+         * The key is the plugin ID (e.g. `@capacitor-community/device`)
+         *
+         * @since 8.4.0
+         */
+        packageOptions?: { [pluginId: string]: PackageOptions };
+      };
     };
   };
 
@@ -588,7 +651,7 @@ export interface CapacitorConfig {
      * Configure the local scheme on Android.
      *
      * Custom schemes on Android are unable to change the URL path as of Webview 117. Changing this value from anything other than `http` or `https` can result in your
-     * application unable to resolve routing. If you must change this for some reason, consider using a hash-based url strategy, but there are no guarentees that this
+     * application unable to resolve routing. If you must change this for some reason, consider using a hash-based url strategy, but there are no guarantees that this
      * will continue to work long term as allowing non-standard schemes to modify query parameters and url fragments is only allowed for compatibility reasons.
      * https://ionic.io/blog/capacitor-android-customscheme-issue-with-chrome-117
      *
@@ -612,6 +675,13 @@ export interface CapacitorConfig {
      * Allow cleartext traffic in the Web View.
      *
      * On Android, all cleartext traffic is disabled by default as of API 28.
+     *
+     * When enabled, the CLI sets `cleartextTrafficPermitted="true"` on the `<base-config>` of the app's
+     * `network-security-config.xml` (`android/app/src/main/res/xml/`), creating the file and the
+     * `android:networkSecurityConfig` manifest reference if the app has none. If the app already has its own
+     * network security config, only that attribute is changed. Other settings, such as a `<domain-config>`
+     * that disallows cleartext for specific domains, are left as they are and still apply.
+     * The change is reverted when the option is disabled.
      *
      * This is intended for use with live-reload servers where unencrypted HTTP
      * traffic is often used.
@@ -644,6 +714,15 @@ export interface CapacitorConfig {
      * @default null
      */
     errorPath?: string;
+
+    /**
+     * Append a path to the app URL.
+     *
+     * Allows loading from other paths than the default `/index.html`.
+     * @since 7.3.0
+     * @default null
+     */
+    appStartPath?: string;
   };
 
   cordova?: {
@@ -663,6 +742,15 @@ export interface CapacitorConfig {
      * @since 1.3.0
      */
     preferences?: { [key: string]: string | undefined };
+
+    /**
+     * Fail on cap update/sync if the CLI detects that a cordova plugin
+     * has uninstalled dependencies.
+     *
+     * @default false
+     * @since 7.4.0
+     */
+    failOnUninstalledPlugins?: boolean;
   };
 
   /**
@@ -708,9 +796,26 @@ export interface PluginsConfig {
     /**
      * Enable CapacitorCookies to override the global `document.cookie` on native.
      *
+     * This only controls the patching. The plugin's own methods work either
+     * way; use `disabled` to stop the plugin from loading.
+     *
      * @default false
      */
     enabled?: boolean;
+
+    /**
+     * Prevent the plugin from loading on iOS and Android, so its methods fail
+     * as unimplemented. Takes precedence over `enabled`. The plugin's native
+     * code stays in the app binary.
+     *
+     * On Android, this also stops sharing cookies between the web view and
+     * native requests made with `HttpURLConnection`, such as `CapacitorHttp`
+     * or plugins that download files.
+     *
+     * @since 9.1.0
+     * @default false
+     */
+    disabled?: boolean;
   };
 
   /**
@@ -722,10 +827,114 @@ export interface PluginsConfig {
     /**
      * Enable CapacitorHttp to override the global `fetch` and `XMLHttpRequest` on native.
      *
+     * This only controls the patching. The plugin's own methods work either
+     * way; use `disabled` to stop the plugin from loading.
+     *
      * @default false
      */
     enabled?: boolean;
+
+    /**
+     * Prevent the plugin from loading on iOS and Android, so its methods fail
+     * as unimplemented. Takes precedence over `enabled`. The plugin's native
+     * code stays in the app binary.
+     *
+     * @since 9.1.0
+     * @default false
+     */
+    disabled?: boolean;
   };
+
+  /**
+   * System Bars plugin configuration
+   *
+   * @since 8.0.0
+   */
+  SystemBars?: {
+    /**
+     * Specifies how to handle problematic insets on Android.
+     *
+     * This option is only supported on Android.
+     *
+     * `native` = (recommended) For older Chromium versions (< v140) this embeds the webview with padding and sets the `env(safe-area-inset-*)` variables to `0px`. For newer Chromium versions (>= v140) this makes sure the webview adheres to the `viewport-fit` meta tag. If set to `viewport-fit="cover"` this will make the webview edge-to-edge and the `env(safe-area-inset-*)` variables will contain the correct values. With those values you could set padding for example to make sure the webview is shown correctly.
+     *
+     * `css` = This is the same as `native`, but it also injects CSS variables (`--safe-area-inset-*`) containing correct safe area inset values into the webview.
+     *
+     * `disable` = (not recommended) Disable safe area insets handling completely.
+     * This shifts the responsibility from Capacitor to your own code to handle the insets.
+     * Be aware that this might result in a visually broken UI if your native app code and the content loaded into the webview do not correctly handle safe area insets.
+     *
+     * @default "native"
+     */
+    insetsHandling?: 'native' | 'css' | 'disable';
+
+    /**
+     * Set an initial value for the to be detected `viewport-fit=` meta tag value.
+     * For most apps that support edge-to-edge this value will eventually be `cover`.
+     * Therefore you might want to set this value to `cover` to help prevent layout jumps and glitches.
+     * If you know the value to be `cover` initially, you can set it here.
+     * The value will always end up correctly, no matter what you set here,
+     * as long as `insetsHandling` is set to `native` or `css`.
+     * It only exists to help prevent layout jumps and glitches.
+     *
+     * This option is only supported on Android.
+     *
+     * @default undefined
+     */
+    initialViewportFitValueHint?: 'auto' | 'contain' | 'cover';
+
+    /**
+     * The style of the text and icons of the system bars.
+     *
+     * This option is only supported on Android.
+     *
+     * @default `DEFAULT`
+     */
+    style?: string;
+
+    /**
+     * Hide the system bars on start.
+     *
+     * @default false
+     */
+    hidden?: boolean;
+
+    /**
+     * The type of status bar animation used when showing or hiding.
+     *
+     * This option is only supported on iOS.
+     *
+     * @default 'FADE'
+     *
+     */
+    animation?: 'FADE' | 'NONE';
+
+    /**
+     * Prevent the plugin from loading on iOS and Android, so its methods fail
+     * as unimplemented and the other options above are ignored. The plugin's
+     * native code stays in the app binary.
+     *
+     * On Android, this also turns off safe area insets handling, as with
+     * `insetsHandling: 'disable'`.
+     *
+     * @since 9.1.0
+     * @default false
+     */
+    disabled?: boolean;
+  };
+}
+
+export interface PackageOptions {
+  /**
+   * Create a symlink to the plugin folder instead of pointing to the plugin path.
+   * Useful when plugin names conflict.
+   */
+  symlink?: boolean;
+  /**
+   * Useful to avoid target name conflicts in dependencies
+   * [see](https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/modulealiasing/)
+   */
+  moduleAliases?: { [target: string]: string };
 }
 ```
 

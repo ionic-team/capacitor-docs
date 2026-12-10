@@ -23,7 +23,7 @@ Benefits:
 
 ## Demo Video
 
-Here's what it looks like in practice. In this example, the user has the native app installed. They tap on app links from an email and are brought directly into the app itself. First, the root link is tapped (https://beerswift.app), which directs the user to the main app page. Next, a deep link is tapped (https://beerswift.app/tabs/tab3) bringing the user to the Tab3 page.
+In this demo, the user opens the installed BeerSwift app from links in an email. The root URL (`https://beerswift.app`) opens the main page, and the deep link (`https://beerswift.app/tabs/tab3`) opens the third tab. The demo site is no longer hosted.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/vadlZ-d8wAI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
@@ -32,7 +32,7 @@ Here's what it looks like in practice. In this example, the user has the native 
 - A pre-configured [Capacitor app](/main/getting-started/installation.md).
 - For iOS, enrollment in the Apple Developer Program.
 
-For illustrative purposes, https://beerswift.app will be used as the web app link.
+Replace the sample hostname `beerswift.app` with your own HTTPS hostname in the URLs and platform configuration below. The routing examples assume a `.app` domain, so adapt the path extraction for your hostname as needed.
 
 ## Deep Link Routing using the Capacitor App API
 
@@ -184,7 +184,7 @@ App.addListener('appUrlOpen', function (event: URLOpenListenerEvent) {
 
 ## Creating Site Association Files
 
-In order for Apple and Google to permit deep links to open your app, a two-way association between your website and app must be created. One file for each must be created and placed within a `.well-known` folder on your website, like so: https://beerswift.app/.well-known/.
+In order for Apple and Google to permit deep links to open your app, a two-way association between your website and app must be created. One file for each must be created and placed within a `.well-known` folder on your website, like so: `https://beerswift.app/.well-known/`.
 
 Continue on for iOS and Android configuration details.
 
@@ -196,7 +196,7 @@ iOS configuration involves creating a site association file and configuring the 
 
 ### Create Site Association File
 
-First, log into the [Apple Developer site](https://developer.apple.com). Navigate to the "Certificates, Identifiers, & Profiles" section and select your app's identifier. Note the Team ID and Bundle ID, and under Capabilities, toggle "Associated Domains" then save:
+First, log into the [Apple Developer site](https://developer.apple.com). Navigate to the "Certificates, Identifiers, & Profiles" section and select your app's identifier. Note the App ID Prefix (usually the same as your Team ID) and Bundle ID, and under Capabilities, toggle "Associated Domains" then save:
 
 ![iOS Identifier Config](../../../static/img/v6/docs/guides/deep-links/ios-config.png)
 
@@ -204,7 +204,7 @@ Next, create the site association file (`apple-app-site-association`).
 
 > Note: Despite being a JSON file, do not save it with a file extension.
 
-An example of the `apple-app-site-association` file is below. Be sure to replace `TEAMID.BUNDLEID` with your own IDs (example: `8L65AZE66A.com.netkosoft.beerswift`).
+An example of the `apple-app-site-association` file is below. Be sure to replace `APPIDPREFIX.BUNDLEID` with your own IDs (example: `8L65AZE66A.com.netkosoft.beerswift`).
 
 ```json
 {
@@ -212,7 +212,7 @@ An example of the `apple-app-site-association` file is below. Be sure to replace
     "apps": [],
     "details": [
       {
-        "appID": "TEAMID.BUNDLEID",
+        "appID": "APPIDPREFIX.BUNDLEID",
         "paths": ["*"]
       }
     ]
@@ -220,7 +220,7 @@ An example of the `apple-app-site-association` file is below. Be sure to replace
 }
 ```
 
-Next, upload the file to your web site (hosted on HTTPS), then validate that it's configured correctly using Apple's tool [here](https://search.developer.apple.com/appsearch-validation-tool/). The URL should follow this format: https://beerswift.app/.well-known/apple-app-site-association
+Next, upload the file to your web site (hosted on HTTPS), then validate that it's configured correctly using Apple's tool [here](https://search.developer.apple.com/appsearch-validation-tool/). The URL should follow this format: `https://beerswift.app/.well-known/apple-app-site-association`
 
 ### Add Associated Domain
 
@@ -331,11 +331,7 @@ Place the association files under `src/.well-known`. Next, configure the build p
 
 Build then deploy the site.
 
-### NuxtJS
-
-Place the association files under `static/.well-known`. No additional steps are necessary; simply build then deploy the site.
-
-### React
+### NuxtJS & React
 
 Place the association files under `public/.well-known`. No additional steps are necessary; simply build then deploy the site.
 

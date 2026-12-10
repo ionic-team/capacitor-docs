@@ -29,6 +29,17 @@ The Google Maps SDK supports the use of showing the users current location via `
 
 Read about [Configuring `Info.plist`](https://capacitorjs.com/docs/ios/configuration#configuring-infoplist) in the [iOS Guide](https://capacitorjs.com/docs/ios) for more information on setting iOS permissions in Xcode.
 
+### Google Maps SDK versions
+
+The native Google Maps SDK version used by the plugin depends on how your app consumes it:
+
+- **Swift Package Manager**: [Google Maps SDK](https://github.com/googlemaps/ios-maps-sdk) 10.x and [Google Maps iOS Utils](https://github.com/googlemaps/google-maps-ios-utils) 7.x.
+- **CocoaPods**: Google Maps SDK 9.4.0 and Google Maps iOS Utils 6.1.0. These are the latest versions available on CocoaPods, as Google no longer publishes the Maps SDK to the CocoaPods Trunk.
+
+Note that Google Maps SDK 10.x renders maps in dark mode by default when the device is in dark mode, so the map appearance can differ between the two setups.
+
+> **Warning**: CocoaPods support will be removed in Capacitor 10. We recommend migrating to Swift Package Manager.
+
 ### Typescript Configuration
 
 Your project will also need have `skipLibCheck` set to `true` in `tsconfig.json`.
@@ -57,25 +68,36 @@ The Google Maps SDK for Android requires you to add your API key to the AndroidM
 <meta-data android:name="com.google.android.geo.API_KEY" android:value="YOUR_API_KEY_HERE"/>
 ```
 
-To use certain location features, the SDK requires the following permissions to also be added to your AndroidManifest.xml:
+To show the user's current location on the map (`enableCurrentLocation`), the app must declare at least one location permission in its AndroidManifest.xml. The plugin does not declare any location permission itself.
+
+`ACCESS_COARSE_LOCATION` is enough to show the current location on the map:
+
+```xml
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+```
+
+Add `ACCESS_FINE_LOCATION` as well only if your app needs precise location:
 
 ```xml
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 ```
 
+The plugin requests the location permissions your app declares (like `@capacitor/geolocation`), but only needs coarse location to be granted to show the current location. If only `ACCESS_COARSE_LOCATION` is declared, only coarse location is requested. If `ACCESS_FINE_LOCATION` is also declared, it is requested too, even if coarse location was already granted; on Android 12 and above, if the user grants approximate location only, the current location is still shown with approximate accuracy.
+
+> **Google Play policy:** `ACCESS_FINE_LOCATION` is considered a sensitive permission. Apps that declare it must submit a declaration in the Play Console justifying why precise location is needed. If your app doesn't strictly need precise location, declare only `ACCESS_COARSE_LOCATION`. See [Google Play's location permissions policy](https://support.google.com/googleplay/android-developer/answer/16909972#location-permissions).
+
+If neither permission is declared, `enableCurrentLocation` rejects with a "location permission was denied" error.
+
 ### Variables
 
 This plugin will use the following project variables (defined in your app's `variables.gradle` file):
 
-- `googleMapsPlayServicesVersion`: version of `com.google.android.gms:play-services-maps` (default: `18.2.0`)
-- `googleMapsUtilsVersion`: version of `com.google.maps.android:android-maps-utils` (default: `3.8.2`)
-- `googleMapsKtxVersion`: version of `com.google.maps.android:maps-ktx` (default: `5.0.0`)
-- `googleMapsUtilsKtxVersion`: version of `com.google.maps.android:maps-utils-ktx` (default: `5.0.0`)
-- `kotlinxCoroutinesVersion`: version of `org.jetbrains.kotlinx:kotlinx-coroutines-android` and `org.jetbrains.kotlinx:kotlinx-coroutines-core` (default: `1.7.3`)
-- `androidxCoreKTXVersion`: version of `androidx.core:core-ktx` (default: `1.12.0`)
-- `kotlin_version`: version of `org.jetbrains.kotlin:kotlin-stdlib` (default: `1.9.10`)
-
+- `googleMapsPlayServicesVersion`: version of `com.google.android.gms:play-services-maps` (default: `20.0.0`)
+- `googleMapsUtilsVersion`: version of `com.google.maps.android:android-maps-utils` (default: `5.0.0`)
+- `googleMapsKtxVersion`: version of `com.google.maps.android:maps-ktx` (default: `6.0.1`)
+- `googleMapsUtilsKtxVersion`: version of `com.google.maps.android:maps-utils-ktx` (default: `6.0.1`)
+- `kotlinxCoroutinesVersion`: version of `org.jetbrains.kotlinx:kotlinx-coroutines-android` and `org.jetbrains.kotlinx:kotlinx-coroutines-core` (default: `1.11.0`)
 
 ## Usage
 
@@ -251,6 +273,25 @@ const MyMap: React.FC = () => {
 }
 
 export default MyMap;
+```
+
+You may need to create a `*.d.ts` file for the custom element in React:
+
+```ts
+// custom-elements.d.ts
+
+declare module "react" {
+  namespace JSX {
+    interface IntrinsicElements {
+      "capacitor-google-map": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      >;
+    }
+  }
+}
+
+export {};
 ```
 
 ### Vue
@@ -1277,7 +1318,7 @@ The callback function to be called when map events are emitted.
 
 #### Marker
 
-Supports markers of either either "legacy" or "advanced" types.
+Supports markers of either "legacy" or "advanced" types.
 
 <code>google.maps.<a href="#marker">Marker</a> | google.maps.marker.AdvancedMarkerElement</code>
 

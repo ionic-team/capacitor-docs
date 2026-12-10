@@ -4,6 +4,7 @@ description: Learn how to get Firebase Cloud Messaging working on iOS and Androi
 contributors:
   - bryplano
   - javebratt
+  - markemer
 slug: /guides/push-notifications-firebase
 ---
 
@@ -279,7 +280,7 @@ _Note: This is **not** the same file used for your Android app._
 
 Download the `GoogleService-Info.plist` provided to your local machine.
 
-You'll then want to open Xcode...
+You'll then **have to** open Xcode...
 
 ```bash
 npx cap open ios
@@ -289,9 +290,38 @@ npx cap open ios
 
 ![Google Service Info Plist Location for iOS](../../../static/img/v6/docs/guides/firebase-push-notifications/google-plist-location-ios.png)
 
-### Add the Firebase SDK via CocoaPods
 
-The Push Notification API on iOS makes use of CocoaPods - an iOS dependency management system - and we need to tell CocoaPods to make use of Firebase.
+### Add the Firebase SDK
+
+The Push Notification API on iOS makes use of either Swift Package Manager or CocoaPods for dependency management. We need to tell them to make use of Firebase.
+
+#### Using Swift Package Manager (SPM)
+
+To add the SDK using SPM, you'll need to make a modification to your `ios/App/App.xcodeproj`
+
+First, open `ios/App/App.xcodeproj` in Xcode by running `npx cap open ios` or double click the file in finder.
+
+Select your App on the left side and select package dependencies on the right, as shown below.
+
+![SPM-FB-Step1](../../../static/img/spm/firebase/firebase-spm-step1.png)
+
+Then, select the plus icon to add a new package, something like the below should be shown.
+
+![SPM-FB-Step2a](../../../static/img/spm/firebase/firebase-spm-step2a.png)
+
+In the search box, enter `https://github.com/firebase/firebase-ios-sdk`, then select "Add Package."
+
+![SPM-FB-Step2b](../../../static/img/spm/firebase/firebase-spm-step2b.png)
+
+Now scroll and add Firebase Messaging to the App target.
+
+![SPM-FB-Step3](../../../static/img/spm/firebase/firebase-spm-step3.png)
+
+Click "Add Package", and wait for processing to finish. When it has you should see something similar to this image.
+
+![SPM-FB-Step4](../../../static/img/spm/firebase/firebase-spm-step4.png)
+
+#### Using CocoaPods
 
 To do this, we need to modify the `Podfile`, which can be found in Xcode under `Pods`:
 
@@ -368,7 +398,7 @@ import FirebaseMessaging
 FirebaseApp.configure()
 ```
 
-Then you need to add the following two methods to correctly handle the push registration events:
+Then add the following two methods to handle the push registration events. In Capacitor 9 projects, you also need to [disable Firebase method swizzling](#disable-firebase-method-swizzling-capacitor-9) after you finish this step:
 
 ```swift
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
@@ -395,14 +425,9 @@ import Capacitor
 import FirebaseCore
 import FirebaseMessaging
 
-@UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
-
-  var window: UIWindow?
-
+class AppDelegate: NSObject, UIApplicationDelegate {
 
   func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    // Override point for customization after application launch.
     FirebaseApp.configure()
     return true
   }
@@ -421,7 +446,46 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
   func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
     NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
   }
+
+  func application(
+    _ application: UIApplication,
+    configurationForConnecting connectingSceneSession: UISceneSession,
+    options: UIScene.ConnectionOptions
+  ) -> UISceneConfiguration {
+    let configuration = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
+    configuration.delegateClass = SceneDelegate.self
+    return configuration
+  }
+
+  func application(
+    _ application: UIApplication,
+    supportedInterfaceOrientationsFor window: UIWindow?
+  ) -> UIInterfaceOrientationMask {
+    ApplicationDelegateProxy.shared.application(application, supportedInterfaceOrientationsFor: window)
+  }
+}
 ```
+
+The `configurationForConnecting` and `supportedInterfaceOrientationsFor` methods come from the Capacitor 9 template. They aren't part of the Firebase setup, so leave them as they are in your project.
+
+:::note
+This example uses the Capacitor 9 project template, where `App.swift` holds the `@main` entry point and attaches `AppDelegate` with `@UIApplicationDelegateAdaptor`. If your project is on Capacitor 8 or earlier, keep your existing `AppDelegate` declaration (`@UIApplicationMain`, `UIResponder`, and the `window` property). Add only `import FirebaseCore`, `import FirebaseMessaging`, the `FirebaseApp.configure()` call, and the two push registration methods.
+:::
+
+### Disable Firebase method swizzling (Capacitor 9)
+
+Skip this step if your project is on Capacitor 8 or earlier.
+
+In Capacitor 9, the app starts from a SwiftUI `App` struct and attaches `AppDelegate` with `@UIApplicationDelegateAdaptor`. Firebase requires you to [disable method swizzling](https://firebase.google.com/docs/ios/learn-more#app-delegate-swizzling) for these apps. With swizzling enabled (the default), Firebase's proxy can stop `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` from reaching your `AppDelegate`. No error appears: `register()` resolves, but the `registration` event never fires and the app never receives an FCM token.
+
+Add the following key inside the top-level `<dict>` of `ios/App/App/Info.plist`:
+
+```xml
+<key>FirebaseAppDelegateProxyEnabled</key>
+<false/>
+```
+
+The `AppDelegate` code in the previous section already passes the APNs token to Firebase by setting `Messaging.messaging().apnsToken`, so you don't need any additional code.
 
 ### Upload the APNS Certificate or Key to Firebase
 
@@ -507,13 +571,21 @@ Choose `pushextension` from the list of Targets then:
 - Click `Signing & Capabilities`
 - Click `+ Capability`
 - Choose `Push Notifications`
-- Change the Deployment target from `iOS 16.4` (or whatever Xcode chose) to `iOS 14.0`
+- Change the Deployment target from `iOS 16.4` (or whatever Xcode chose) to `iOS 15.0`
 
 :::note
  If you do not change the deployment target for your extension then images will not appear on devices on an older version of iOS.
 :::
 
-To add Firebase Messaging to the extension open your `Podfile` and add:
+To add Firebase Messaging to the extension:
+
+Using SPM:
+- Select the `pushextension` Target
+- Under `General`, `Frameworks and Libraries`, click the "Add items" button
+- Add `FirebaseMessaging`
+
+Using CocoaPods:
+Open your `Podfile` and add:
 ```ruby
 target 'pushextension' do
   pod 'FirebaseMessaging'
