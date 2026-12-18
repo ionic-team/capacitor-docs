@@ -37,9 +37,9 @@ Next let's build the web project:
 
 `npm run build`
 
-After that is complete we can add the iOS project. We need to add the option `--packagemanager SPM` to the normal add command:
+After that is complete we can add the iOS project:
 
-`npx cap add ios --packagemanager SPM`
+`npx cap add ios`
 
 Now you can use `npx cap open ios` to open the iOS project and run your app from there.
 
@@ -65,7 +65,7 @@ First, ensure you have a backup of the current state of your project, either in 
 
 ### Deleting your iOS Directory
 
-If you **have not manually changed your Xcode Project at all**, one option to migrate is to delete the `ios` directory and then run `npx cap add ios --packagemanager SPM`. This will remove the CocoaPods template project and replace it with the SPM template project.  
+If you **have not manually changed your Xcode Project at all**, one option to migrate is to delete the `ios` directory and then run `npx cap add ios`. This will remove the CocoaPods template project and replace it with the SPM template project.
 
 ### Using our migration tool
 
