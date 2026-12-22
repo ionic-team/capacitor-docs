@@ -1,8 +1,8 @@
 ---
 title: Health Fitness Capacitor Plugin API
 description: Access Android Health Connect and Apple HealthKit data for health and fitness apps.
-custom_edit_url: https://github.com/ionic-team/capacitor-health-fitness/blob/main/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-health-fitness/blob/main/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-health-fitness/blob/1.x/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-health-fitness/blob/1.x/src/definitions.ts
 sidebar_label: Health Fitness
 ---
 
@@ -21,7 +21,7 @@ npm install @capacitor/health-fitness@latest-8
 To use yarn
 
 ```bash
-yarn add @capacitor/health-fitness
+yarn add @capacitor/health-fitness@latest-8
 ```
 
 Sync native files
