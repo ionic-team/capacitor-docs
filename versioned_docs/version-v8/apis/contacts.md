@@ -21,7 +21,7 @@ npm install @capacitor/contacts@latest-8
 To use yarn
 
 ```bash
-yarn add @capacitor/contacts
+yarn add @capacitor/contacts@latest-8
 ```
 
 Sync native files

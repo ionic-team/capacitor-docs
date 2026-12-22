@@ -21,7 +21,7 @@ npm install @capacitor/health-fitness@latest-8
 To use yarn
 
 ```bash
-yarn add @capacitor/health-fitness
+yarn add @capacitor/health-fitness@latest-8
 ```
 
 Sync native files
