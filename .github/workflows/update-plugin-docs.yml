@@ -1,0 +1,62 @@
+name: Update Plugin Docs
+
+on:
+  schedule:
+    # Every day at 06:00 UTC
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: update-plugin-docs
+  cancel-in-progress: false
+
+jobs:
+  update-plugin-docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate plugin docs (latest)
+        run: npm run generate-plugin-docs
+      
+      - name: Generate plugin docs (v8)
+        run: npm run generate-v8-plugin-docs
+
+      - name: Generate plugin docs (v7)
+        run: npm run generate-v7-plugin-docs
+
+      - name: Git diff logging
+        run: git status --short
+
+      # Does nothing when the working tree is clean. Otherwise it pushes to a fixed
+      # branch and opens a PR, or updates the PR that is already open from a previous day.
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
+        with:
+          branch: automation/update-plugin-docs
+          delete-branch: true
+          reviewers: alexgerardojacinto,andredestro,eric-horodyski,ItsChaceD,jcesarmobile,markemer,OS-pedrogustavobilro,theproducer
+          commit-message: 'docs: update generated plugin docs'
+          title: 'docs: update generated plugin docs'
+          body: |
+            Automated daily update of the generated plugin API docs.
+
+            Review the diff to confirm the upstream plugin changes are expected before approving / merging.
+
+            Produced by running:
+            - `npm run generate-plugin-docs`
+            - `npm run generate-v8-plugin-docs`
+            - `npm run generate-v7-plugin-docs`
