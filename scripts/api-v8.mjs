@@ -180,8 +180,8 @@ const pluginApis = [
     isCore: false,
     isExperimental: false,
     npmScope: '@capacitor',
-    editUrl: 'https://github.com/ionic-team/capacitor-health-fitness/blob/main/README.md',
-    editApiUrl: 'https://github.com/ionic-team/capacitor-health-fitness/blob/main/src/definitions.ts',
+    editUrl: 'https://github.com/ionic-team/capacitor-health-fitness/blob/1.x/README.md',
+    editApiUrl: 'https://github.com/ionic-team/capacitor-health-fitness/blob/1.x/src/definitions.ts',
   },
   {
     id: 'http',
@@ -198,8 +198,8 @@ const pluginApis = [
     isCore: false,
     isExperimental: false,
     npmScope: '@capacitor',
-    editUrl: 'https://github.com/ionic-team/capacitor-os-inappbrowser/blob/main/README.md',
-    editApiUrl: 'https://github.com/ionic-team/capacitor-os-inappbrowser/blob/main/src/definitions.ts',
+    editUrl: 'https://github.com/ionic-team/capacitor-os-inappbrowser/blob/4.x/README.md',
+    editApiUrl: 'https://github.com/ionic-team/capacitor-os-inappbrowser/blob/4.x/src/definitions.ts',
   },
   {
     id: 'keyboard',
@@ -214,8 +214,8 @@ const pluginApis = [
     isCore: false,
     isExperimental: false,
     npmScope: '@capacitor',
-    editUrl: 'https://github.com/ionic-team/capacitor-local-notifications/blob/main/README.md',
-    editApiUrl: 'https://github.com/ionic-team/capacitor-local-notifications/blob/main/src/definitions.ts',
+    editUrl: 'https://github.com/ionic-team/capacitor-local-notifications/blob/8.x/README.md',
+    editApiUrl: 'https://github.com/ionic-team/capacitor-local-notifications/blob/8.x/src/definitions.ts',
   },
   {
     id: 'motion',
@@ -246,8 +246,8 @@ const pluginApis = [
     isCore: false,
     isExperimental: false,
     npmScope: '@capacitor',
-    editUrl: 'https://github.com/ionic-team/capacitor-privacy-screen/blob/main/README.md',
-    editApiUrl: 'https://github.com/ionic-team/capacitor-privacy-screen/blob/main/src/definitions.ts',
+    editUrl: 'https://github.com/ionic-team/capacitor-privacy-screen/blob/2.x/README.md',
+    editApiUrl: 'https://github.com/ionic-team/capacitor-privacy-screen/blob/2.x/src/definitions.ts',
   },
   {
     id: 'push-notifications',
@@ -328,8 +328,8 @@ const pluginApis = [
     isCore: false,
     isExperimental: true,
     npmScope: '@capacitor',
-    editUrl: 'https://github.com/ionic-team/capacitor-local-llm/blob/main/README.md',
-    editApiUrl: 'https://github.com/ionic-team/capacitor-local-llm/blob/main/src/definitions.ts',
+    editUrl: 'https://github.com/ionic-team/capacitor-local-llm/blob/1.x/README.md',
+    editApiUrl: 'https://github.com/ionic-team/capacitor-local-llm/blob/1.x/src/definitions.ts',
   }
 ];
 
