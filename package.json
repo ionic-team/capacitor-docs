@@ -9,6 +9,7 @@
     "clear": "docusaurus clear",
     "deploy": "docusaurus deploy",
     "docusaurus": "docusaurus",
+    "generate-config-docs": "node scripts/config-schema.mjs",
     "generate-plugin-docs": "node scripts/api.mjs",
     "generate-v7-plugin-docs": "node scripts/api-v7.mjs",
     "generate-v8-plugin-docs": "node scripts/api-v8.mjs",

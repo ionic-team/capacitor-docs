@@ -39,6 +39,9 @@ jobs:
       - name: Generate plugin docs (v7)
         run: npm run generate-v7-plugin-docs
 
+      - name: Generate config schema docs
+        run: npm run generate-config-docs
+
       - name: Git diff logging
         run: git status --short
 
@@ -50,14 +53,15 @@ jobs:
           branch: automation/update-plugin-docs
           delete-branch: true
           reviewers: alexgerardojacinto,andredestro,eric-horodyski,ItsChaceD,jcesarmobile,markemer,OS-pedrogustavobilro,theproducer
-          commit-message: 'docs: update generated plugin docs'
-          title: 'docs: update generated plugin docs'
+          commit-message: 'docs: update plugin and config docs'
+          title: 'docs: update plugin and config docs'
           body: |
-            Automated daily update of the generated plugin API docs.
+            Automated daily update of the generated plugin API docs and the Capacitor config schema (`## Schema` in the config reference).
 
-            Review the diff to confirm the upstream plugin changes are expected before approving / merging.
+            Review the diff to confirm the upstream changes are expected before approving / merging.
 
             Produced by running:
             - `npm run generate-plugin-docs`
             - `npm run generate-v8-plugin-docs`
             - `npm run generate-v7-plugin-docs`
+            - `npm run generate-config-docs`
