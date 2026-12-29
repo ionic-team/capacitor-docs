@@ -64,7 +64,10 @@ You can make copy edits to the site by [editing the Markdown files directly on G
 
 The Markdown in `docs/` does not only contain manually written markdown files:
 
-- Paths matching `/docs/apis/*` are built from the [Capacitor Plugins](https://github.com/ionic-team/capacitor-plugins) source code
+- Paths matching `/docs/apis/*`, `/versioned_docs/version-v7/apis/*` and `/versioned_docs/version-v8/apis/*` are generated from the [Capacitor Plugins](https://github.com/ionic-team/capacitor-plugins) source code (and the other plugin repos linked from each page's edit link). Don't edit them here, changes are overwritten. Fix the content in the source repo instead.
+- The `## Schema` section of `/docs/main/reference/config.md`, `/versioned_docs/version-v7/main/reference/config.md` and `/versioned_docs/version-v8/main/reference/config.md` is generated from the `CapacitorConfig` interface in the [Capacitor CLI](https://github.com/ionic-team/capacitor/blob/main/cli/src/declarations.ts). Don't edit it here, change the doc comments in the CLI instead. The rest of those pages is written by hand.
+
+These files are refreshed daily by the [Update Plugin Docs](.github/workflows/update-plugin-docs.yml) workflow, which opens a PR with any changes. To run it manually, use the Actions tab or `npm run generate-plugin-docs`, `npm run generate-v7-plugin-docs`, `npm run generate-v8-plugin-docs` and `npm run generate-config-docs`. The config schema reflects the released CLI version (`latest`, `latest-8` for v8 and `latest-7` for v7), so changes show up here after a release.
 
 
 ## Reporting Issues
