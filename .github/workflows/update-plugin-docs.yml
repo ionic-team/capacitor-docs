@@ -31,16 +31,16 @@ jobs:
         run: npm ci
 
       - name: Generate plugin docs (latest)
-        run: npm run generate-plugin-docs
+        run: npm run generate-plugin-docs -- --retry
       
       - name: Generate plugin docs (v8)
-        run: npm run generate-v8-plugin-docs
+        run: npm run generate-v8-plugin-docs -- --retry
 
       - name: Generate plugin docs (v7)
-        run: npm run generate-v7-plugin-docs
+        run: npm run generate-v7-plugin-docs -- --retry
 
       - name: Generate config schema docs
-        run: npm run generate-config-docs
+        run: npm run generate-config-docs -- --retry
 
       - name: Git diff logging
         run: git status --short

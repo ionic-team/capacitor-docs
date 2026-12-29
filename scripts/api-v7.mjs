@@ -1,5 +1,5 @@
 import fs from 'fs';
-import fetch from 'node-fetch';
+import { fetchWithRetry } from './lib/fetch-with-retry.mjs';
 
 const API_DIR = new URL('../versioned_docs/version-v7/apis/', import.meta.url);
 
@@ -326,19 +326,12 @@ ${readme}`.trim();
 }
 
 async function invalidateJSDELIVRCache(url) {
-  const rsp = await fetch(url.replace('cdn', 'purge'), { method: 'GET' });
-  let err = null;
-  let rspData = null;
-  try {
-    rspData = await rsp.json();
-  } catch (e) {
-    err = e;
-  }
-  // @ts-ignore
-  if (err !== null || rspData.status !== 'finished') {
-    console.error(err);
-    throw new Error("Failed to invalidate JSDELIVR cache for " + url);
-  }
+  await fetchWithRetry(url.replace('cdn', 'purge'), async (rsp) => {
+    const rspData = /** @type {any} */ (await rsp.json());
+    if (rspData.status !== 'finished') {
+      throw new Error(`purge status "${rspData.status}"`);
+    }
+  });
 }
 
 /**
@@ -348,8 +341,7 @@ async function invalidateJSDELIVRCache(url) {
 async function getReadme(plugin) {
   const url = `https://cdn.jsdelivr.net/npm/${plugin.npmScope}/${!plugin.isCore ? plugin.id : 'core'}@${plugin.tag ?? tag}/${plugin.isCore ? `${plugin.id}.md` : 'README.md'}`;
   await invalidateJSDELIVRCache(url);
-  const rsp = await fetch(url);
-  return rsp.text();
+  return fetchWithRetry(url, (rsp) => rsp.text());
 }
 
 /**
@@ -359,8 +351,7 @@ async function getReadme(plugin) {
 async function getPkgJsonData(plugin) {
   const url = `https://cdn.jsdelivr.net/npm/${plugin.npmScope}/${!plugin.isCore ? plugin.id : 'core'}@${plugin.tag ?? tag}/package.json`;
   await invalidateJSDELIVRCache(url);
-  const rsp = await fetch(url);
-  return rsp.json();
+  return fetchWithRetry(url, (rsp) => rsp.json());
 }
 
 async function main() {

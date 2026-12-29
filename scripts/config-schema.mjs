@@ -1,6 +1,6 @@
 // @ts-check
 import fs from 'fs';
-import fetch from 'node-fetch';
+import { fetchWithRetry } from './lib/fetch-with-retry.mjs';
 
 /**
  * Keeps the "## Schema" section of the Capacitor config reference in sync with
@@ -34,25 +34,13 @@ const configDocs = [
 ];
 
 /**
- * @param {string} url
- * @returns {Promise<Response>}
- */
-async function fetchOk(url) {
-  const rsp = await fetch(url);
-  if (!rsp.ok) {
-    throw new Error(`${rsp.status} ${rsp.statusText} fetching ${url}`);
-  }
-  // @ts-ignore node-fetch's Response is compatible
-  return rsp;
-}
-
-/**
  * @param {string} tag
  * @returns {Promise<{ version: string; ref: string }>}
  */
 async function resolveTag(tag) {
-  const rsp = await fetchOk(`https://registry.npmjs.org/${NPM_PACKAGE.replace('/', '%2f')}/${tag}`);
-  const manifest = /** @type {any} */ (await rsp.json());
+  const manifest = /** @type {any} */ (
+    await fetchWithRetry(`https://registry.npmjs.org/${NPM_PACKAGE.replace('/', '%2f')}/${tag}`, (rsp) => rsp.json())
+  );
   if (!manifest.version) {
     throw new Error(`npm tag "${tag}" of ${NPM_PACKAGE} did not resolve to a version`);
   }
@@ -66,8 +54,10 @@ async function resolveTag(tag) {
  * @returns {Promise<string>}
  */
 async function getSchema(ref) {
-  const rsp = await fetchOk(`https://raw.githubusercontent.com/${GITHUB_REPO}/${ref}/${SOURCE_PATH}`);
-  const source = (await rsp.text()).replace(/\s+$/, '');
+  const text = await fetchWithRetry(`https://raw.githubusercontent.com/${GITHUB_REPO}/${ref}/${SOURCE_PATH}`, (rsp) =>
+    rsp.text(),
+  );
+  const source = text.replace(/\s+$/, '');
   if (!source.includes('export interface CapacitorConfig')) {
     throw new Error(`${SOURCE_PATH}@${ref} does not look like the Capacitor config declarations`);
   }
