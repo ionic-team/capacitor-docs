@@ -94,6 +94,64 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 
 On Windows, you can set `JAVA_HOME` as a System Variable under your Environment Variables settings.
 
+## App crashes when the WebView render process is gone
+
+Android can stop the WebView's render process to free memory, usually while your app is in the background. The render process can also crash by itself. If your app doesn't handle it, Android closes the whole app, and Logcat shows a message saying that it "wasn't handled by all associated webviews".
+
+To recover, add a `WebViewListener` in `MainActivity.java`, override `onRenderProcessGone`, and recreate the activity:
+
+```java
+package com.example.app;
+
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
+
+public class MainActivity extends BridgeActivity {
+
+    private static final long MIN_RECOVERY_INTERVAL_MS = 10_000;
+    private static long lastRenderProcessGone = -MIN_RECOVERY_INTERVAL_MS;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        getBridge().addWebViewListener(
+            new WebViewListener() {
+                @Override
+                public boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail detail) {
+                    // The WebView of an activity that was already recreated can still be
+                    // notified. Release it, or it makes the app crash the next time.
+                    if (isDestroyed()) {
+                        webView.destroy();
+                        return true;
+                    }
+
+                    // If it happens again right away, the page itself is probably the cause.
+                    // Let the app crash instead of restarting in a loop.
+                    long now = SystemClock.elapsedRealtime();
+                    boolean tooSoon = now - lastRenderProcessGone < MIN_RECOVERY_INTERVAL_MS;
+                    lastRenderProcessGone = now;
+                    if (tooSoon) {
+                        return false;
+                    }
+
+                    if (!isFinishing()) {
+                        recreate();
+                    }
+                    return true;
+                }
+            }
+        );
+    }
+}
+```
+
+Your web app reloads from the start, so save any state you need to restore, for example with the [Preferences API](/apis/preferences.md).
+
 ## Recreating your project
 
 Capacitor lets you manage your own Android project. Like any IDE-backed project, sometimes things get so out of sync that the only solution is to rebuild the project.
